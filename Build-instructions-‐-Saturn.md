@@ -8,9 +8,9 @@ RUN apt-get update \
 	&& rm -rf /var/lib/apt/lists/*
 
 RUN conda install conda-lock
-RUN git clone https://github.com/ucb-bar/chipyard.git chipyard
+RUN git clone https://github.com/ucb-bar/chipyard.git /chipyard
 
-WORKDIR chipyard
+WORKDIR /chipyard
 
 COPY ./stage.sh ./stage.sh
 RUN sh ./stage.sh 1 ; sed 's/conda activate/source activate/g' -i ./env.sh
