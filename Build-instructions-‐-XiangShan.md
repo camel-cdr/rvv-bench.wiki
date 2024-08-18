@@ -1,3 +1,5 @@
+This requires abput 64 GB of RAM, so make sure to allocate enough swap space if you don't have that much. I only have 16 GB and can build it with 64 GB swap on a HDD. It takes a few hours, but it works.
+
 ```dockerfile
 # Dockerfile
 FROM ubuntu:23.04
