@@ -33,11 +33,11 @@ RUN sed 's/\$(pwd)/\/xs-env/g' /xs-env/env.sh -i \
 COPY <<EOF config.h
 #define HAS_E64 (__riscv_v_elen >= 64)
 #define HAS_F16 0
-#define MAX_MEM (4024*8)
+#define MAX_MEM (4096*8)
 #define NEXT(c) (c + c/2 + 3)
 #define MIN_REPEATS 1
 #define MAX_REPEATS 1
-#define STOP_CYCLES (1024*1024*500)
+#define STOP_CYCLES 1
 #define VALIDATE 0
 #define SCALE_mandelbrot(N) ((N)/10)
 #define SCALE_mergelines(N) ((N)/10)
