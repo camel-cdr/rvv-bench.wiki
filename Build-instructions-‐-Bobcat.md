@@ -94,7 +94,7 @@ cat <<EOF >config.h
 #define NEXT(c) (c + c/2 + 3)
 #define MIN_REPEATS 1
 #define MAX_REPEATS 1
-#define STOP_CYCLES (1024*1024*500)
+#define STOP_CYCLES 1
 #define VALIDATE 0
 #define SCALE_mandelbrot(N) ((N)/10)
 #define SCALE_mergelines(N) ((N)/10)
