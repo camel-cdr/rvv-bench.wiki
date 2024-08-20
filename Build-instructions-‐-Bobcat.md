@@ -106,5 +106,5 @@ make -j$(nproc)
 ```sh
 $ docker build -t bobcat . --progress=plain
 $ docker run --rm -it bobcat
-$ make -C /chipyard/sims/verilator run-binary CONFIG=MegaBobcatConfig BINARY=/chipyard/tests/rvv-bench/bench/memcpy
+$ make -C /chipyard/sims/verilator run-binary CONFIG=MegaBobcatConfig TIMEOUT_CYCLES=999999999999999999 BINARY=/chipyard/tests/rvv-bench/bench/memcpy
 ```
