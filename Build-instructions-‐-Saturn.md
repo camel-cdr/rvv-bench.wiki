@@ -86,5 +86,5 @@ make -j$(nproc)
 ```
 $ docker build -t saturn . --progress=plain
 $ docker run --rm -it saturn
-$ make -C /chipyard/sims/verilator run-binary CONFIG=GENV256D128ShuttleConfig LOADMEM=1 EXTRA_SIM_FLAGS=+cospike-printf=0 BINARY=/chipyard/tests/rvv-bench/bench/memcpy
+$ make -C /chipyard/sims/verilator run-binary CONFIG=GENV256D128ShuttleConfig LOADMEM=1 EXTRA_SIM_FLAGS=+cospike-printf=0 TIMEOUT_CYCLES=999999999999999999 BINARY=/chipyard/tests/rvv-bench/bench/memcpy
 ```
