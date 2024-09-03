@@ -2,12 +2,12 @@ This requires abput 64 GB of RAM, so make sure to allocate enough swap space if 
 
 ```dockerfile
 # Dockerfile
-FROM ubuntu:23.04
+FROM ubuntu:24.04
 
 RUN apt-get update && apt-get install -y build-essential clang libclang-dev llvm-dev cmake libspdlog-dev vim git curl wget time default-jre default-jdk
 RUN git clone --recursive https://github.com/OpenXiangShan/xs-env
 WORKDIR /xs-env
-RUN sed 's/apt\S* install/\0 -y/g;s/source /. /g;s/sudo //g' -i ./*.sh && echo 34
+RUN sed 's/apt\S* install/\0 -y/g;s/source /. /g;s/sudo //g' -i ./*.sh
 RUN . ./env.sh && sed 's/\/master/\/master/g;s/$/; cd \/xs-env/g' -i ./update-submodule.sh && ./update-submodule.sh
 
 
@@ -20,8 +20,9 @@ RUN . ./env.sh && cd DRAMsim3 && mkdir build && cd build && cmake -D COSIM=1 .. 
 RUN . ./env.sh && make -C XiangShan emu CONFIG=DefaultConfig WITH_DRAMSIM3=1 MFC=1 -j 8
 
 RUN . ./env.sh \
-	&& sed 's/unknown-//g;s/rv64gc/rv64gcv/g' -i $AM_HOME/am/arch/isa/riscv64.mk \
+	&& sed 's/unknown-//g;s/rv64gc/rv64gcv/g' -i $AM_HOME/am/arch/*.mk $AM_HOME/am/arch/isa/*.mk \
 	&& sed 's/define MSTATUS_FS.*$/define MSTATUS_FS 0x6600/g' -i $AM_HOME/am/src/*/isa/riscv/boot/*.S
+
 
 WORKDIR nexus-am/apps/hello
 
@@ -30,7 +31,7 @@ RUN sed 's/\$(pwd)/\/xs-env/g' /xs-env/env.sh -i \
 	&& cp -r rvv-bench/nolibc.h rvv-bench/thirdparty rvv-bench/bench/* . \
 	&& sed -e '2a#include <klib.h>' -e 's/\(memwrite(.*\)}/\1printf("%.*s",len,ptr);}/g' -i nolibc.h \
 	&& sed 's/main/nolibc_main/g;s/_start/main/g;s/nolibc_main();/\0\n#define main nolibc_main/g' -i nolibc.h \
-	&& sed 's/\.\.\/nolibc/nolibc/g' -i bench.h; sed 's/\.\.\/thirdparty/thirdparty/g' -i *.c
+	&& sed 's/\.\.\/nolibc/nolibc/g' -i bench.h; sed 's/\.\.\/thirdparty/thirdparty/g' -i *.c *.S
 
 COPY <<EOF config.h
 #define HAS_E64 (__riscv_v_elen >= 64)
