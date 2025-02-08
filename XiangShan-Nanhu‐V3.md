@@ -1,8 +1,8 @@
 This requires about 64 GB of RAM, so make sure to allocate enough swap space if you don't have that much. I only have 16 GB and can build it with 64 GB swap on a HDD. It takes a few hours, but it works.
 
 ```Dockerfile
+# Dockerfile
 
-#Dockerfile
 FROM ubuntu:22.04
 RUN apt-get update && apt-get install -y \
 	build-essential g++ gcc clang libclang-dev llvm llvm-dev \
