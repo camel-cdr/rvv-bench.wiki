@@ -11,7 +11,8 @@ RUN git clone --recursive https://github.com/OpenXiangShan/xs-env
 WORKDIR /xs-env
 
 RUN sed 's/apt\S* install/\0 -y/g;s/source /. /g;s/sudo //g' -i ./*.sh && echo 4
-RUN . ./env.sh && sed 's/\/master/\/lmul-1/g;s/$/; cd \/xs-env/g' -i ./update-submodule.sh && ./update-submodule.sh
+RUN . ./env.sh && sed 's/\/master/\/master/g;s/$/; cd \/xs-env/g' -i ./update-submodule.sh && ./update-submodule.sh
+
 
 RUN . ./env.sh && ./setup-tools.sh
 RUN . ./env.sh && . ./install-verilator.sh
@@ -23,7 +24,7 @@ RUN . ./env.sh && cd DRAMsim3 && mkdir build && cd build && cmake -D COSIM=1 .. 
 
 RUN . ./env.sh && make -C XiangShan emu CONFIG=KunminghuV2Config WITH_DRAMSIM3=1 MFC=1 -j 8
 RUN . ./env.sh \
-	&& sed 's/unknown-//g;s/rv64gc/rv64gcv/g' -i $AM_HOME/am/arch/*.mk $AM_HOME/am/arch/isa/*.mk \
+	&& sed 's/unknown-//g;s/rv64gc/rv64gcv_zfh_zvfh_zvbb/g' -i $AM_HOME/am/arch/*.mk $AM_HOME/am/arch/isa/*.mk \
 	&& sed 's/define MSTATUS_FS.*$/define MSTATUS_FS 0x6600/g' -i $AM_HOME/am/src/*/isa/riscv/boot/*.S
 
 WORKDIR nexus-am/apps/hello
